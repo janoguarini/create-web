@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { JsonLd, SupportEmail } from '@/components/ui';
-import { basePath, isDraft, missingConfig, site } from '@/lib/site';
+import { basePath, isDraft, site } from '@/lib/site';
 import './globals.css';
 
 const nunito = Nunito({ subsets: ['latin'], weight: ['800', '900'], variable: '--font-nunito' });
@@ -26,7 +26,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${nunito.variable} ${manrope.variable}`}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
-        {isDraft ? <p className="draft">Draft, not ready to publish. Missing: {missingConfig.join(', ')}.</p> : null}
         <header className="wrap header">
           <Link href="/" className="brand"><Image src={`${basePath}/create-wordmark.png`} alt="CREATE, home" width={142} height={30} priority /></Link>
           <nav aria-label="Main">
@@ -47,13 +46,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/delete-account">Delete account</Link>
             </nav>
             <p>CREATE offers general fitness guidance, not medical advice. Talk to a qualified professional if you have pain, an injury or a medical condition, or if you are pregnant or postpartum.</p>
-            <p>© {new Date().getFullYear()} {site.legalEntity ?? site.name} · <SupportEmail /></p>
+            <p>© {new Date().getFullYear()} {site.legalEntity} · <SupportEmail /></p>
           </div>
         </footer>
         <JsonLd data={{
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: `${site.url}/`, logo: `${site.url}/create-wordmark.png`, ...(site.supportEmail ? { email: site.supportEmail } : {}) },
+            { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: `${site.url}/`, logo: `${site.url}/create-wordmark.png`, email: site.supportEmail },
             { '@type': 'WebSite', '@id': `${site.url}/#site`, name: site.name, url: `${site.url}/`, publisher: { '@id': `${site.url}/#org` }, inLanguage: 'en-US' },
           ],
         }} />

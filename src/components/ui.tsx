@@ -36,13 +36,12 @@ export function AppCta({ title }: { title: string }) {
   );
 }
 
-/** An owner-provided value, visibly marked while it is missing. */
-export function Value({ of, name }: { of?: string; name: string }) {
-  return of ? <>{of}</> : <mark className="pending">[{name} pending]</mark>;
+/** Who operates CREATE, with the postal address once it's set. */
+export function Operator() {
+  return <>{site.legalEntity}{site.legalAddress ? `, ${site.legalAddress}` : ''}</>;
 }
 
 export function SupportEmail({ subject }: { subject?: string }) {
-  if (!site.supportEmail) return <Value name="support email" />;
   return <a href={`mailto:${site.supportEmail}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`}>{site.supportEmail}</a>;
 }
 

@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { LegalPage, SupportEmail, Value } from '@/components/ui';
+import { LegalPage, Operator, SupportEmail } from '@/components/ui';
 import { pageMetadata } from '@/lib/seo';
-import { site } from '@/lib/site';
 
 // This text describes what the app and its backend really do. When they change, update it and LEGAL_UPDATED.
 
@@ -24,7 +23,7 @@ export default function Privacy() {
       </div>
 
       <h2>Who we are</h2>
-      <p>CREATE is operated by <Value of={site.legalEntity} name="legal entity" />, <Value of={site.legalAddress} name="address" /> (“CREATE”, “we”). We’re responsible for the information described here. Contact: <SupportEmail subject="Privacy" />.</p>
+      <p>CREATE is operated by <Operator /> (“CREATE”, “we”). We’re responsible for the information described here. Contact: <SupportEmail subject="Privacy" />.</p>
 
       <h2>What we collect and why</h2>
       <div className="scroll">

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LegalPage, SupportEmail, Value } from '@/components/ui';
+import { LegalPage, Operator, SupportEmail } from '@/components/ui';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
 
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function Terms() {
   return (
     <LegalPage title="Terms of Use" lead="The agreement between you and CREATE when you use the app or this website.">
-      <p>CREATE is operated by <Value of={site.legalEntity} name="legal entity" />, <Value of={site.legalAddress} name="address" /> (“CREATE”, “we”). By creating an account or using the app, you accept these terms and our <Link href="/privacy">Privacy Policy</Link>. If you don’t agree, please don’t use CREATE.</p>
+      <p>CREATE is operated by <Operator /> (“CREATE”, “we”). By creating an account or using the app, you accept these terms and our <Link href="/privacy">Privacy Policy</Link>. If you don’t agree, please don’t use CREATE.</p>
 
       <h2>1. Your health comes first</h2>
       <div className="callout">
@@ -73,13 +73,13 @@ export default function Terms() {
       </ul>
 
       <h2>10. Law and disputes</h2>
-      <p>These terms are governed by the laws of <Value of={site.governingLaw} name="governing law" />, without affecting mandatory consumer protections where you live. Please write to us first, so we can try to solve the problem together.</p>
+      <p>{site.governingLaw ? `These terms are governed by the laws of ${site.governingLaw}. ` : null}Nothing in these terms takes away the mandatory consumer protections of the place where you live. Please write to us first, so we can try to solve the problem together.</p>
 
       <h2>11. Changes to these terms</h2>
       <p>If we make an important change, we’ll tell you in the app or by email before it applies. If you don’t agree, you can cancel and stop using CREATE. If a court finds one part invalid, the rest still applies.</p>
 
       <h2>Contact</h2>
-      <p><Value of={site.legalEntity} name="legal entity" />, <Value of={site.legalAddress} name="address" />. Email: <SupportEmail subject="Terms of Use" />.</p>
+      <p><Operator />. Email: <SupportEmail subject="Terms of Use" />.</p>
     </LegalPage>
   );
 }

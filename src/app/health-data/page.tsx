@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { LegalPage, SupportEmail, Value } from '@/components/ui';
+import { LegalPage, Operator, SupportEmail } from '@/components/ui';
 import { pageMetadata } from '@/lib/seo';
-import { site } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: 'Consumer Health Data Privacy Policy',
@@ -12,7 +11,7 @@ export const metadata = pageMetadata({
 export default function HealthData() {
   return (
     <LegalPage title="Consumer Health Data Privacy Policy" lead="Some of what you tell CREATE relates to your health. This page covers only that information, including for residents of Washington and Nevada.">
-      <p>It adds to our <Link href="/privacy">Privacy Policy</Link>. CREATE is operated by <Value of={site.legalEntity} name="legal entity" />.</p>
+      <p>It adds to our <Link href="/privacy">Privacy Policy</Link>. CREATE is operated by <Operator />.</p>
 
       <h2>What we collect</h2>
       <ul>

@@ -1,4 +1,4 @@
-/** Public site configuration. Owner-provided values are never guessed: what is missing shows as missing. */
+/** Public site configuration. Owner-provided values are never guessed. */
 const read = (v: string | undefined) => v?.trim() || undefined;
 
 const address = read(process.env.NEXT_PUBLIC_SITE_URL)?.replace(/\/+$/, '');
@@ -20,14 +20,11 @@ export const site = {
   supabaseAnonKey: read(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
 };
 
-/** Values the legal pages cannot go live without. */
-export const missingConfig = [
-  (!address || new URL(address).hostname.endsWith('.github.io')) && 'final domain',
-  !site.legalAddress && 'legal address',
-  !site.governingLaw && 'governing law',
-].filter((v): v is string => !!v);
-
-export const isDraft = missingConfig.length > 0;
+/**
+ * Without the final domain, the postal address and the governing law the legal pages are incomplete:
+ * they leave those details out, and search engines are asked not to index the site.
+ */
+export const isDraft = !address || new URL(address).hostname.endsWith('.github.io') || !site.legalAddress || !site.governingLaw;
 
 /** Date shown on the legal pages. Update it whenever their text changes. */
 export const LEGAL_UPDATED = '2026-12-18';

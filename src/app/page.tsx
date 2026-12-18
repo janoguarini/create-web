@@ -29,14 +29,16 @@ export default function Home() {
   return (
     <>
       <div className="wrap hero" id="download">
-        <div>
+        <div className="pitch">
           <p className="byline">CREATE {site.byline}</p>
           <h1>Training made for you. Finally.</h1>
           <p className="lead">The workout app for women who want a plan that fits their goals, their schedule and the equipment they actually have.</p>
+        </div>
+        <div className="stage"><Phone /></div>
+        <div className="get">
           <StoreButtons />
           <p className="note">Subscription app for iPhone and Android.</p>
         </div>
-        <div className="stage"><Phone /></div>
       </div>
 
       <section className="band white">
@@ -114,8 +116,8 @@ function Phone() {
         <div className="week">{['✓', '✓', '3', '4'].map((d, i) => <i key={i} className={i < 2 ? 'on' : undefined}>{d}</i>)}</div>
       </div>
       <div className="two">
-        <div className="card"><span style={{ fontSize: 24 }}>🔥</span><b>3 weeks</b></div>
-        <div className="card"><span style={{ fontSize: 24 }}>🏆</span><b>New record</b></div>
+        <div className="card"><span className="big">🔥</span><b>3 weeks</b></div>
+        <div className="card"><span className="big">🏆</span><b>New record</b></div>
       </div>
       <div className="tabs"><span>🏋️‍♀️</span><span>📈</span><span>🎯</span><span>🥗</span><span>👤</span></div>
     </div>
