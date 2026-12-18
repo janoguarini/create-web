@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AppCta, JsonLd, PostCard } from '@/components/ui';
 import { findPost, posts } from '@/content/posts';
+import { shareImage } from '@/lib/seo';
 import { formatDate, site } from '@/lib/site';
 
 export const dynamicParams = false;
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: post.title,
     description: post.description,
     alternates: { canonical: path },
-    openGraph: { title: post.title, description: post.description, url: path, siteName: site.name, type: 'article', locale: 'en_US', publishedTime: post.published, modifiedTime: post.updated ?? post.published, images: [`/og/${post.slug}.png`] },
+    openGraph: { title: post.title, description: post.description, url: path, siteName: site.name, type: 'article', locale: 'en_US', publishedTime: post.published, modifiedTime: post.updated ?? post.published, images: [shareImage] },
     twitter: { card: 'summary_large_image', title: post.title, description: post.description },
   };
 }
@@ -60,7 +61,7 @@ export default async function Article({ params }: Props) {
             description: post.description,
             datePublished: post.published,
             dateModified: post.updated ?? post.published,
-            image: `${site.url}/og/${post.slug}.png`,
+            image: `${site.url}${shareImage.url}`,
             mainEntityOfPage: url,
             inLanguage: 'en-US',
             author: { '@id': `${site.url}/#org` },

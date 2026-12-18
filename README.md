@@ -56,7 +56,7 @@ confirmation on the device. Someone has to answer those emails.
 ## Adding an article
 
 Copy a file in `src/content/posts`, change its data and add it to `src/content/posts/index.ts`. The
-blog, the sitemap, the structured data and the social image update themselves. Don't change the
+blog, the sitemap and the structured data update themselves. Don't change the
 `slug` of a published article.
 
 ## Emojis
