@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Emoji } from '@/components/Emoji';
 import type { Post } from './types';
 
 export const progressiveOverload: Post = {
@@ -41,7 +42,7 @@ export const progressiveOverload: Post = {
           <tbody>
             <tr><td>Week 1</td><td>20 lb</td><td>10, 9, 8</td></tr>
             <tr><td>Week 2</td><td>20 lb</td><td>12, 11, 10</td></tr>
-            <tr><td>Week 3</td><td>20 lb</td><td>12, 12, 12 ✅</td></tr>
+            <tr><td>Week 3</td><td>20 lb</td><td>12, 12, 12 <Emoji e="✅" label="done" /></td></tr>
             <tr><td>Week 4</td><td>25 lb</td><td>9, 8, 8</td></tr>
           </tbody>
         </table>

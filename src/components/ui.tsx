@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Emoji } from '@/components/Emoji';
 import type { Post } from '@/content/posts/types';
 import { formatDate, LEGAL_UPDATED, site } from '@/lib/site';
 
@@ -61,7 +62,7 @@ export function LegalPage({ title, lead, children }: { title: string; lead: Reac
 export function PostCard({ post }: { post: Post }) {
   return (
     <Link href={`/blog/${post.slug}`} className="post">
-      <div className="art" aria-hidden="true">{post.emoji}</div>
+      <div className="art"><Emoji e={post.emoji} /></div>
       <div className="txt">
         <h3>{post.title}</h3>
         <p>{post.description}</p>

@@ -59,4 +59,10 @@ Copy a file in `src/content/posts`, change its data and add it to `src/content/p
 blog, the sitemap, the structured data and the social image update themselves. Don't change the
 `slug` of a published article.
 
+## Emojis
+
+Every emoji is an image in `public/emoji`, so it looks like it does on iPhone on any device. Show them
+with `<Emoji e="🎯" />`; the tests fail if one is written directly or its image is missing. The
+originals are Apple's, from `img-apple-160` in github.com/iamcal/emoji-data (Apple holds the copyright).
+
 After launch, verify the domain in Google Search Console and submit `/sitemap.xml`.

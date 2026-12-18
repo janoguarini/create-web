@@ -13,6 +13,7 @@ h3 { font-size: 1.25rem; }
 a { color: var(--burgundy); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
 img { max-width: 100%; height: auto; display: block; }
+.emoji { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.22em; }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 .narrow { width: min(720px, 100% - 40px); margin-inline: auto; }
 .skip { position: absolute; left: -9999px; }

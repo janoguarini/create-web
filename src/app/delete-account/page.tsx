@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Emoji } from '@/components/Emoji';
 import { LegalPage, SupportEmail } from '@/components/ui';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -15,7 +16,7 @@ export default function DeleteAccountPage() {
   return (
     <LegalPage title="Delete your CREATE account" lead="Choose the option that suits you. You don’t need the app installed.">
       <div className="callout">
-        <p><strong>💳 Have a subscription? Cancel it first.</strong> Deleting your account doesn’t cancel it, because Apple or Google handles the payment. <a href="https://support.apple.com/en-us/118428">Cancel on the App Store</a> or <a href="https://support.google.com/googleplay/answer/7018481">cancel on Google Play</a>.</p>
+        <p><strong><Emoji e="💳" /> Have a subscription? Cancel it first.</strong> Deleting your account doesn’t cancel it, because Apple or Google handles the payment. <a href="https://support.apple.com/en-us/118428">Cancel on the App Store</a> or <a href="https://support.google.com/googleplay/answer/7018481">cancel on Google Play</a>.</p>
       </div>
 
       {backend ? (

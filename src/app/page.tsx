@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Emoji } from '@/components/Emoji';
 import { AppCta, JsonLd, PostCard, StoreButtons } from '@/components/ui';
 import { posts } from '@/content/posts';
 import { site } from '@/lib/site';
@@ -47,7 +48,7 @@ export default function Home() {
           <div className="features">
             {FEATURES.map((f) => (
               <div key={f.title} className={f.dark ? 'feature dark' : 'feature'}>
-                <span className="e" aria-hidden="true">{f.emoji}</span>
+                <span className="e"><Emoji e={f.emoji} /></span>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
               </div>
@@ -104,22 +105,22 @@ export default function Home() {
 function Phone() {
   return (
     <div className="phone" role="img" aria-label="Illustration of the CREATE app: today’s workout, this week’s progress and a weekly streak">
-      <b className="hi">Hi there 👋</b>
+      <b className="hi">Hi there <Emoji e="👋" /></b>
       <div className="today">
         <span>Today · 45 min</span>
-        <b>Glutes &amp; legs 🍑</b>
+        <b>Glutes &amp; legs <Emoji e="🍑" /></b>
         <span>6 exercises · dumbbells</span>
-        <span className="go">▶ Start workout</span>
+        <span className="go">▶︎ Start workout</span>
       </div>
       <div className="card">
         <b>This week: 2 of 4</b>
         <div className="week">{['✓', '✓', '3', '4'].map((d, i) => <i key={i} className={i < 2 ? 'on' : undefined}>{d}</i>)}</div>
       </div>
       <div className="two">
-        <div className="card"><span className="big">🔥</span><b>3 weeks</b></div>
-        <div className="card"><span className="big">🏆</span><b>New record</b></div>
+        <div className="card"><span className="big"><Emoji e="🔥" /></span><b>3 weeks</b></div>
+        <div className="card"><span className="big"><Emoji e="🏆" /></span><b>New record</b></div>
       </div>
-      <div className="tabs"><span>🏋️‍♀️</span><span>📈</span><span>🎯</span><span>🥗</span><span>👤</span></div>
+      <div className="tabs"><span><Emoji e="🏋️‍♀️" /></span><span><Emoji e="📈" /></span><span><Emoji e="🎯" /></span><span><Emoji e="🥗" /></span><span><Emoji e="👤" /></span></div>
     </div>
   );
 }
