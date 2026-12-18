@@ -5,7 +5,7 @@ import { ogImage } from '@/lib/ogImage';
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
-const titles = new Map([['home.png', 'Training made for you. Finally.'], ...posts.map((p) => [`${p.slug}.png`, p.title] as [string, string])]);
+const titles = new Map(posts.map((p) => [`${p.slug}.png`, p.title] as [string, string]));
 
 export const generateStaticParams = () => [...titles.keys()].map((file) => ({ file }));
 

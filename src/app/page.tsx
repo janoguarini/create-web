@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { Emoji } from '@/components/Emoji';
 import { AppCta, JsonLd, PostCard, StoreButtons } from '@/components/ui';
 import { posts } from '@/content/posts';
+import { shareImage } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  openGraph: { title: 'CREATE: workout plans for women', description: 'Training made for you: your goals, your time, your equipment.', url: '/', siteName: site.name, type: 'website', locale: 'en_US', images: ['/og/home.png'] },
+  openGraph: { title: 'CREATE: workout plans for women', description: 'Training made for you: your goals, your time, your equipment.', url: '/', siteName: site.name, type: 'website', locale: 'en_US', images: [shareImage] },
   twitter: { card: 'summary_large_image' },
 };
 
