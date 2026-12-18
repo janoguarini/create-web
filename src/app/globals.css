@@ -24,6 +24,11 @@ img { max-width: 100%; height: auto; display: block; }
 .header nav { display: flex; align-items: center; gap: 22px; }
 .header nav a { font-weight: 600; text-decoration: none; color: var(--ink); padding-block: 8px; }
 .header nav a:hover { color: var(--burgundy); }
+.lang { position: relative; display: inline-flex; align-items: center; white-space: nowrap; font-weight: 600; padding-block: 8px; }
+.lang span::after { content: ''; display: inline-block; width: 0.4em; height: 0.4em; margin-left: 0.4em; border: solid; border-width: 0 2px 2px 0; transform: translateY(-0.2em) rotate(45deg); }
+.lang select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font: inherit; }
+.lang:hover { color: var(--burgundy); }
+.lang:focus-within { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
 .header nav a.pill { background: var(--burgundy); color: var(--cream); padding: 10px 20px; border-radius: 999px; font-family: var(--display); font-weight: 800; white-space: nowrap; }
 .header nav a.pill:hover { background: var(--burgundy-deep); }
 
@@ -136,8 +141,9 @@ footer p { color: #cfc3c6; }
 }
 @media (max-width: 560px) {
   .header { gap: 12px; }
-  .header img { width: 112px; }
-  .header nav { gap: 16px; }
+  .header img { width: 104px; }
+  .header nav { gap: 14px; }
+  .header nav a.pill { padding: 9px 15px; font-size: 0.95rem; }
   .header nav a.support { display: none; }
   .stores { gap: 10px; width: 100%; }
   .store { flex: 1 1 0; justify-content: center; gap: 9px; padding: 8px 10px; font-size: 1.02rem; white-space: nowrap; }
@@ -147,4 +153,6 @@ footer p { color: #cfc3c6; }
   th, td { padding-right: 10px; }
   .cta { padding: 40px 16px; border-radius: 28px; }
 }
+/* Narrow phones: the blog is still in the home page and the footer. */
+@media (max-width: 380px) { .header nav a.blog { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

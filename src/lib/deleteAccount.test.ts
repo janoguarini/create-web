@@ -20,10 +20,10 @@ test('signs in and returns the token', async () => {
 });
 
 test('explains a failed sign-in', async () => {
-  await assert.rejects(signIn(backend, 'a', 'b', reply(400, { error_code: 'invalid_credentials' }).request), /don’t match/);
-  await assert.rejects(signIn(backend, 'a', 'b', reply(429, {}).request), /Too many attempts/);
+  await assert.rejects(signIn(backend, 'a', 'b', reply(400, { error_code: 'invalid_credentials' }).request), /credentials/);
+  await assert.rejects(signIn(backend, 'a', 'b', reply(429, {}).request), /attempts/);
   const offline = (async () => { throw new TypeError('network'); }) as unknown as typeof fetch;
-  await assert.rejects(signIn(backend, 'a', 'b', offline), /couldn’t connect/);
+  await assert.rejects(signIn(backend, 'a', 'b', offline), /offline/);
 });
 
 test('deletes with the member token and the explicit confirmation', async () => {
@@ -35,10 +35,10 @@ test('deletes with the member token and the explicit confirmation', async () => 
 });
 
 test('never reports success unless the server confirms it', async () => {
-  await assert.rejects(deleteAccount(backend, 't', reply(200, {}).request), /went wrong/);
-  await assert.rejects(deleteAccount(backend, 't', reply(500, {}).request), /went wrong/);
-  await assert.rejects(deleteAccount(backend, 't', reply(409, { error: { code: 'admin_account' } }).request), /administrator/);
-  await assert.rejects(deleteAccount(backend, 't', reply(400, { error: { code: 'apple_code_required' } }).request), /iPhone/);
+  await assert.rejects(deleteAccount(backend, 't', reply(200, {}).request), /generic/);
+  await assert.rejects(deleteAccount(backend, 't', reply(500, {}).request), /generic/);
+  await assert.rejects(deleteAccount(backend, 't', reply(409, { error: { code: 'admin_account' } }).request), /admin/);
+  await assert.rejects(deleteAccount(backend, 't', reply(400, { error: { code: 'apple_code_required' } }).request), /apple/);
 });
 
 test('needs the word DELETE', () => {

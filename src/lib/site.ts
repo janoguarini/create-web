@@ -1,3 +1,5 @@
+import { LANG_INFO, type Lang } from '@/i18n/config';
+
 /** Public site configuration. Owner-provided values are never guessed. */
 const read = (v: string | undefined) => v?.trim() || undefined;
 
@@ -8,7 +10,6 @@ export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export const site = {
   name: 'CREATE',
-  byline: 'by Clari Cremaschi',
   url: address ?? 'http://localhost:3002',
   supportEmail: read(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) ?? 'contactcreateapp@gmail.com',
   legalEntity: read(process.env.NEXT_PUBLIC_LEGAL_ENTITY) ?? 'Clara Cremaschi',
@@ -26,6 +27,6 @@ export const isDraft = !address || new URL(address).hostname.endsWith('.github.i
 /** Date shown on the legal pages. Update it whenever their text changes. */
 export const LEGAL_UPDATED = '2026-12-18';
 
-export function formatDate(iso: string): string {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+export function formatDate(iso: string, lang: Lang): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-US' : LANG_INFO[lang].tag, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }

@@ -4,9 +4,9 @@ import { test } from 'node:test';
 import { emojiFile } from './emoji.ts';
 
 const EMOJI = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
-const lines = readdirSync('src', { recursive: true, encoding: 'utf8' })
-  .filter((f) => f.endsWith('.tsx'))
-  .flatMap((f) => readFileSync(`src/${f}`, 'utf8').split('\n').map((text, i) => ({ text, where: `${f}:${i + 1}` })));
+const lines = ['src', 'content'].flatMap((dir) => readdirSync(dir, { recursive: true, encoding: 'utf8' }).map((f) => `${dir}/${f}`))
+  .filter((f) => /(?<!\.test)\.(tsx?|md)$/.test(f) && !f.endsWith('emoji.ts'))
+  .flatMap((f) => readFileSync(f, 'utf8').split('\n').map((text, i) => ({ text, where: `${f}:${i + 1}` })));
 
 test('every emoji has its image', () => {
   let found = 0;
@@ -20,9 +20,9 @@ test('every emoji has its image', () => {
   assert.ok(found > 10);
 });
 
-test('emojis are only shown through <Emoji>', () => {
+test('emojis are only shown through <Emoji> or {emoji}', () => {
   for (const { text, where } of lines) {
-    const rest = text.replace(/<Emoji e="[^"]+"/g, '').replace(/emoji: '[^']+'/g, '').replace(/[©▶]/g, '');
-    assert.doesNotMatch(rest, /\p{Extended_Pictographic}/u, `${where}: use <Emoji>`);
+    const rest = text.replace(/<Emoji e="[^"]+"/g, '').replace(/emoji: '[^']+'/g, '').replace(/\{emoji [^}]+\}/g, '').replace(/[©▶]/g, '');
+    assert.doesNotMatch(rest, /\p{Extended_Pictographic}/u, `${where}: use <Emoji> or {emoji}`);
   }
 });
