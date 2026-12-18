@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { default: 'CREATE: workout plans for women, by Clari Cremaschi', template: '%s | CREATE' },
   description: 'A women’s workout app with a training plan built around your goals, your time and your equipment. Strength, Pilates, recipes and progress in one place.',
   applicationName: site.name,
-  // Nothing is indexed until the legal details are complete.
+  // Only the final domain is indexed, not local or github.io builds.
   robots: isDraft ? { index: false, follow: false } : { index: true, follow: true },
 };
 

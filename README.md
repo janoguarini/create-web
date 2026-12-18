@@ -24,9 +24,8 @@ domain needs no code change:
 
 ## Before launch
 
-1. In Settings › Secrets and variables › Actions › Variables, add `LEGAL_ADDRESS` and
-   `GOVERNING_LAW`. Until they and the final domain are set, the legal pages leave those details out
-   and search engines are asked not to index the site.
+1. Optional: in Settings › Secrets and variables › Actions › Variables, add `LEGAL_ADDRESS` and
+   `GOVERNING_LAW`. While they are empty, the legal pages leave those details out.
 2. Have a lawyer review `/privacy`, `/health-data` and `/terms`.
 3. Have a qualified trainer review the articles in `src/content/posts`.
 4. Optional variables: `APP_STORE_URL`, `PLAY_STORE_URL`, and `SUPABASE_URL` with

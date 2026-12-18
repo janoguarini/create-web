@@ -20,11 +20,8 @@ export const site = {
   supabaseAnonKey: read(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
 };
 
-/**
- * Without the final domain, the postal address and the governing law the legal pages are incomplete:
- * they leave those details out, and search engines are asked not to index the site.
- */
-export const isDraft = !address || new URL(address).hostname.endsWith('.github.io') || !site.legalAddress || !site.governingLaw;
+/** Search engines are asked not to index the site until it is built for the final domain. */
+export const isDraft = !address || new URL(address).hostname.endsWith('.github.io');
 
 /** Date shown on the legal pages. Update it whenever their text changes. */
 export const LEGAL_UPDATED = '2026-12-18';
